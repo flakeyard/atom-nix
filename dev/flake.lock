@@ -134,17 +134,17 @@
         "lib-atom": "lib-atom_6"
       },
       "locked": {
-        "lastModified": 1796237565,
-        "narHash": "sha256-i/dczFSmvycT/W+oaW+t4ZhpiKuNHhaLcNNpv0FYUlA=",
+        "lastModified": 1796241736,
+        "narHash": "sha256-RtA6lKxs7QjoUrVuiNr8ca1mFgYQ3Ch9+RLyWpUGqRU=",
         "ref": "v0",
-        "rev": "c81b311ac024c2a03974ace9ef574b02ab30ed2f",
+        "rev": "900775cdcb5642ff1bc573f4020a852904cb45ce",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-workspace"
       },
       "original": {
         "ref": "v0",
-        "rev": "c81b311ac024c2a03974ace9ef574b02ab30ed2f",
+        "rev": "900775cdcb5642ff1bc573f4020a852904cb45ce",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-workspace"

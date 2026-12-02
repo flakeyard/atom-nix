@@ -2,7 +2,7 @@
 # flakeyard-nix-relative-paths (FY-0039), with the configuration that the
 # project chose (FY-0037). Their files, packages and arguments are the single
 # definition that the check also runs.
-{ root }:
+{ root, statixConfig }:
 { self, ... }:
 {
   _file = ./hooks.nix;
@@ -18,17 +18,7 @@
       inherit (config.pre-commit.settings.hooks) statix flakeyard-nix-relative-paths;
       # The project's statix.toml at the root, else the default of the atom;
       # either one as a store path of its own.
-      statixConfig =
-        if builtins.pathExists (self.outPath + "/statix.toml") then
-          builtins.path {
-            path = self.outPath + "/statix.toml";
-            name = "statix.toml";
-          }
-        else
-          builtins.path {
-            path = root + "/config/statix.toml";
-            name = "statix.toml";
-          };
+      statixFile = (statixConfig { inherit lib self; }).file;
       # statix check takes one file or directory and knows nothing of the
       # excludes of pre-commit. This runs statix check with the arguments
       # before -- on each file after it, the files that pre-commit selects.
@@ -62,7 +52,7 @@
           entry = lib.mkOverride 900 (lib.getExe statixFiles);
           args = lib.mkOverride 900 [
             "--config"
-            "${statixConfig}"
+            "${statixFile}"
             "--format"
             "errfmt"
             "--"

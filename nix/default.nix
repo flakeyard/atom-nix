@@ -21,6 +21,21 @@ let
       atom = "atom-nix";
       inherit root;
     };
+  # The configuration file of statix (FY-0037) and its path (FY-0044), shared
+  # by the hook and the shell.
+  statixConfig =
+    { lib, self }:
+    shared.config
+      {
+        inherit lib;
+        atom = "atom-nix";
+        project = self.outPath;
+      }
+      {
+        tool = "statix";
+        default = root + "/config/statix.toml";
+        names = [ "statix.toml" ];
+      };
 in
 {
   key = toString ./default.nix;
@@ -29,12 +44,12 @@ in
     (upstream "treefmt-nix" atomInputs.treefmt-nix.flakeModule)
     (upstream "git-hooks" atomInputs.git-hooks.flakeModule)
     ./treefmt.nix
-    (import ./hooks.nix { inherit root; })
+    (import ./hooks.nix { inherit root statixConfig; })
     (import ./checks.nix {
       inherit (atomInputs) git-hooks;
       inherit (shared) domain;
       inherit warning;
     })
-    (import ./shell.nix { inherit warning; })
+    (import ./shell.nix { inherit statixConfig warning; })
   ];
 }
