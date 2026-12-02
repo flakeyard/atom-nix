@@ -168,7 +168,8 @@ check as the installed hook does.
     substitutable;
   - `devShells.flakeyard-nix`: nixfmt, statix, deadnix and
     `flakeyard-nix-relative-paths`, which atom-workspace joins into
-    `devShells.default`.
+    `devShells.default`, with `passthru.flakeyard.toolConfigs` listing
+    `statix.toml` ([FY-0044][fy-0044]).
 
 Supported systems are `x86_64-linux` and `aarch64-linux`.
 
@@ -190,9 +191,10 @@ the formatter `nixfmt`, the hooks `statix`, `deadnix` and
 project that passed before or rewrites its files (the default configuration, the
 flags and the `files` of the hooks, the rule of `flakeyard-nix-relative-paths`
 with its entry files), the files it reads, the outputs `checks.nix` and
-`devShells.flakeyard-nix`, the supported systems and the oldest supported
-upstream revisions. Versions of nixfmt, statix and deadnix come from the
-project's nixpkgs and are not part of it.
+`devShells.flakeyard-nix` (including `passthru.flakeyard.toolConfigs`), the
+supported systems and the oldest supported upstream revisions. Versions of
+nixfmt, statix and deadnix come from the project's nixpkgs and are not part of
+it.
 
 The last minor release before a major one contains `nix/next-major.nix`; while
 it exists, the check and the shell warn at evaluation that the next major
@@ -234,6 +236,9 @@ holds the tests:
   failing files in the check, and other excludes do not;
 - `test-configs`: the project's `statix.toml` replaces the default in the hook
   and in the check;
+- `test-tool-configs`: `devShells.flakeyard-nix.passthru.flakeyard.toolConfigs`
+  exposes `statix.toml` and integrates with `workspace.forbidToolConfigs` of
+  atom-workspace;
 - `test-statix-lints`: [`config/statix.toml`][statix] enables and lists every
   lint of statix;
 - `test-relative-paths`: the lexer of `flakeyard-nix-relative-paths` on the edge
@@ -289,6 +294,8 @@ the atoms that will provide them are not released yet ([FY-0038][fy-0038]).
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0012-develop-in-container.md
 [fy-0042]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0042-set-up-the-dev-container-with-one-command-and-keep-worktrees-inside-it.md
+[fy-0044]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0044-forbid-tool-configs-in-atom-workspace.md
 [fy-0016]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0016-pin-form.md
 [fy-0017]:
