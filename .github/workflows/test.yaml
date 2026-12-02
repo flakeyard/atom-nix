@@ -39,9 +39,10 @@ jobs:
         "test-configs","test-configs-project","test-excluded",
         "test-follows","test-formatter","test-good","test-next-major",
         "test-not-excluded","test-relative-paths","test-statix-lints",
-        "text","treefmt"]
-      # Weekly, the app that needs the network: the links of the Markdown files.
-      apps: ${{ github.event_name == 'schedule' && '["markdown-links"]' || '[]' }}
+        "text","treefmt","workflows"]
+      # Weekly, the apps that need the network: the links of the Markdown files
+      # and the online audits of the workflows.
+      apps: ${{ github.event_name == 'schedule' && '["markdown-links","workflows-online"]' || '[]' }}
       # The tests against the current upstream revisions (FY-0017, FY-0038).
       override-inputs: >-
         ${{ github.event_name == 'schedule'
