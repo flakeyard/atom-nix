@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/flakeyard/atom-nix/compare/v0.1.3...v0.2.0) (2026-12-02)
+
+
+### Features
+
+* expose tool config paths for FY-0044 ([#57](https://github.com/flakeyard/atom-nix/issues/57)) ([6a032d7](https://github.com/flakeyard/atom-nix/commit/6a032d7812bd475470fb7d7c09a512bf5de02a3a))
+
 ## [0.1.3](https://github.com/flakeyard/atom-nix/compare/v0.1.2...v0.1.3) (2026-11-19)
 
 
