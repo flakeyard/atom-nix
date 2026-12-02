@@ -34,6 +34,10 @@
       url = "git+https://github.com/flakeyard/atom-text?ref=v0&rev=68467987a5d8db04681d587ffaa2d9aa755a4f62&shallow=1";
       inputs.git-hooks.follows = "git-hooks";
     };
+    atom-workflows = {
+      url = "git+https://github.com/flakeyard/atom-workflows?ref=v0&rev=5eeed2dd0411ebdd186d37bc401712edc5069aa1&shallow=1";
+      inputs.git-hooks.follows = "git-hooks";
+    };
     atom-workspace.url = "git+https://github.com/flakeyard/atom-workspace?ref=v0&rev=19b05dd722aa405c6110364ca60438d94855d1fe&shallow=1";
     import-tree.url = "git+https://github.com/vic/import-tree?ref=main&rev=eb1b52eaecc57f7c136d07ae8a93e724dfecac46&shallow=1";
   };
@@ -94,6 +98,7 @@
           inputs.atom-markdown.flakeModules.default
           inputs.atom-shell.flakeModules.default
           inputs.atom-text.flakeModules.default
+          inputs.atom-workflows.flakeModules.default
           inputs.atom-workspace.flakeModules.default
           # Every file under nix/ is a flake-parts module.
           (inputs.import-tree ./nix)
