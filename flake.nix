@@ -13,7 +13,7 @@
       # reach them.
       inputs.nixpkgs.follows = "treefmt-nix/nixpkgs";
     };
-    lib-atom.url = "git+https://github.com/flakeyard/lib-atom?ref=v0&rev=99d4af06332a1a4b33f51aa4d2ccf2b3627af46b&shallow=1";
+    lib-atom.url = "git+https://github.com/flakeyard/lib-atom?ref=v0&rev=f6f32a02f946b71c8ff6ead485957378f76a007f&shallow=1";
   };
 
   outputs = inputs: { flakeModules.default = import ./nix inputs; };
