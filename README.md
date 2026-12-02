@@ -26,7 +26,7 @@ flakeyard's own repositories use it, in the form of [FY-0016][fy-0016]:
 ```nix
 {
   inputs = {
-    nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?ref=nixos-26.05&rev=<commit>&shallow=1";
+    nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?ref=nixos-26.11&rev=<commit>&shallow=1";
     flake-parts = {
       url = "git+https://github.com/hercules-ci/flake-parts?ref=main&rev=<commit>&shallow=1";
       inputs.nixpkgs-lib.follows = "nixpkgs";
