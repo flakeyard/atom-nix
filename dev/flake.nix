@@ -21,7 +21,7 @@
       inputs.git-hooks.follows = "git-hooks";
     };
     atom-markdown = {
-      url = "git+https://github.com/flakeyard/atom-markdown?ref=v0&rev=90a9dc7b59521c187fabd6662205b88e712d088d&shallow=1";
+      url = "git+https://github.com/flakeyard/atom-markdown?ref=v0&rev=fad5a22ad9af0e7772a6fe237256f42547e10850&shallow=1";
       inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.git-hooks.follows = "git-hooks";
     };
