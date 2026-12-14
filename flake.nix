@@ -5,7 +5,7 @@
   # lib-atom is pinned by the atom in its own flake.lock; consumers neither
   # declare nor follow it (FY-0040).
   inputs = {
-    treefmt-nix.url = "git+https://github.com/numtide/treefmt-nix?ref=main&rev=36bb2486e0426bb2b4bee60f62378aa45f8a74e2&shallow=1";
+    treefmt-nix.url = "git+https://github.com/numtide/treefmt-nix?ref=main&rev=a6b1779a5e91ce6f4533c1dba3317c5f2d71510a&shallow=1";
     git-hooks = {
       url = "git+https://github.com/cachix/git-hooks.nix?ref=master&rev=26f3f17f0d64137a569aa30ad953a59ab6662be2&shallow=1";
       # One nixpkgs in the atom's own lock, which action-flake-lock checks
